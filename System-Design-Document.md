@@ -32,6 +32,7 @@ flowchart TB
     V --> G
 ```
 ## sequenceDiagram 3.2
+```mermaid sequenceDiagram 
     actor User
     participant Host as MCP Host
     participant MCP as Java MCP Server
@@ -60,8 +61,10 @@ flowchart TB
     GH-->>MCP: Issue URL
     MCP-->>Host: Creation result
     Host-->>User: Display issue URL
+```
 
 ## flowchart TB 3.3
+``` flowchart TB 
     S["Secure Secret Storage"]
     J["Java Authentication Layer"]
     M["Java MCP Server"]
@@ -76,6 +79,7 @@ flowchart TB
 
     X["Credentials NEVER reach LLM"]
     X -.-> L
+```
 
 ## 3.4 Component Responsibilities
 Component | Responsibility
