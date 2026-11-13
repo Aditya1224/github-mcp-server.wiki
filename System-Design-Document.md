@@ -1,31 +1,32 @@
 <html>
 <body>
 <!--StartFragment--><h1><span>GitHub Requirements &amp; Traceability MCP Server</span></h1><h2><span>System Design Document</span></h2><p><strong><span>Document Version:</span></strong><span> 1.0</span><br><strong><span>Status:</span></strong><span> Initial Design</span><br><strong><span>Language:</span></strong><span> Java 21</span><br><strong><span>Framework:</span></strong><span> Spring Boot</span><br><strong><span>AI Runtime:</span></strong><span> Ollama (local LLM)</span><br><strong><span>Integration:</span></strong><span> GitHub REST API</span><br><strong><span>Protocol:</span></strong><span> Model Context Protocol (MCP)</span></p><div><hr></div><h1><span>1. Project Overview</span></h1><h2><span>1.1 Purpose</span></h2><p><span>Build an MCP server that connects GitHub project documentation with requirements engineering.</span></p><p><span>The server will read business and technical documentation from a GitHub Wiki, use an LLM to help generate structured user stories, and create GitHub Issues after explicit human approval.</span></p><p><span>The goal is to reduce manual effort in converting system design documents into implementable development tasks while maintaining traceability between requirements, user stories, and code changes.</span></p><h2><span>1.2 Business Problem</span></h2><p><span>Currently, software development teams often perform these activities manually:</span></p><ol start="1"><li><p><span>Write business requirements.</span></p></li><li><p><span>Document functional and non-functional requirements.</span></p></li><li><p><span>Create system architecture and technical design documents.</span></p></li><li><p><span>Read documentation and manually identify user stories.</span></p></li><li><p><span>Create GitHub Issues.</span></p></li><li><p><span>Connect issues with pull requests and commits.</span></p></li><li><p><span>Verify whether implemented changes satisfy the original requirements.</span></p></li></ol><p><span>This process can result in duplicated work, missing requirements, inconsistent stories, and poor traceability.</span></p><h2><span>1.3 Proposed Solution</span></h2><p><span>Build a Java-based MCP server that provides controlled access to GitHub documentation and issue-management capabilities.</span></p><p><span>The LLM will interpret documentation and propose user stories. The Java application will handle GitHub authentication, API calls, validation, authorization, and audit logging.</span></p><div><hr></div><h1><span>2. Project Scope</span></h1><h2><span>2.1 In Scope</span></h2><ul><li><p><span>Connect to GitHub using secure authentication.</span></p></li><li><p><span>List accessible GitHub repositories.</span></p></li><li><p><span>Read GitHub Wiki pages.</span></p></li><li><p><span>Retrieve documentation content.</span></p></li><li><p><span>Extract functional and non-functional requirements.</span></p></li><li><p><span>Generate user stories using an LLM.</span></p></li><li><p><span>Generate acceptance criteria.</span></p></li><li><p><span>Identify dependencies and potential duplicate stories.</span></p></li><li><p><span>Allow users to review and approve generated stories.</span></p></li><li><p><span>Create GitHub Issues after approval.</span></p></li><li><p><span>Maintain requirement-to-story traceability.</span></p></li><li><p><span>Maintain audit logs without credentials or secrets.</span></p></li><li><p><span>Provide MCP tools for these capabilities.</span></p></li></ul><h2><span>2.2 Out of Scope – Initial Release</span></h2><ul><li><p><span>Automatically merging pull requests.</span></p></li><li><p><span>Automatically committing source code.</span></p></li><li><p><span>Automatically deploying applications.</span></p></li><li><p><span>Autonomous issue creation without human approval.</span></p></li><li><p><span>Direct modification of Wiki documentation.</span></p></li><li><p><span>Access to private repositories without authorized GitHub permissions.</span></p></li></ul><div><hr></div><h1><span>3. High-Level Architecture</span></h1><h2><span>3.1 Architecture Diagram</span></h2><pre><code><span>flowchart TB
-    U[Developer / User]
-    H[MCP Host]
-    L[Local LLM - Ollama]
-    M[Java MCP Server]
-    A[Authentication and Authorization]
-    G[GitHub API Integration]
-    V[Validation and Approval Service]
-    D[Audit and Traceability Store]
-    GH[GitHub]
-    W[GitHub Wiki]
-    I[GitHub Issues]
-    P[GitHub Pull Requests and Commits]
+    U["Developer / User"]
+    H["MCP Host"]
+    L["Local LLM - Ollama"]
+    M["Java MCP Server"]
+    A["Authentication and Authorization"]
+    G["GitHub API Integration"]
+    V["Validation and Approval Service"]
+    D["Audit and Traceability Store"]
+    GH["GitHub"]
+    W["GitHub Wiki"]
+    I["GitHub Issues"]
+    P["GitHub Pull Requests and Commits"]
 
-    U --&gt; H
-    H &lt;--&gt; L
-    H &lt;--&gt; M
-    M --&gt; A
-    M --&gt; V
-    M --&gt; G
-    M --&gt; D
-    G &lt;--&gt; GH
-    GH --&gt; W
-    GH --&gt; I
-    GH --&gt; P
-    V --&gt; G</span></code></pre><h2><span>3.2 Component Responsibilities</span></h2>
+    U --> H
+    H <--> L
+    H <--> M
+    M --> A
+    M --> V
+    M --> G
+    M --> D
+    G <--> GH
+    GH --> W
+    GH --> I
+    GH --> P
+    V --> G
+</span></code></pre><h2><span>3.2 Component Responsibilities</span></h2>
 Component | Responsibility
 -- | --
 MCP Host | Connects the user, LLM, and MCP server
