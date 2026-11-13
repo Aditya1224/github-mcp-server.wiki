@@ -31,8 +31,53 @@ flowchart TB
     GH --> P
     V --> G
 ```
+## sequenceDiagram 3.2
+    actor User
+    participant Host as MCP Host
+    participant MCP as Java MCP Server
+    participant GH as GitHub API
+    participant AI as Ollama
 
-## 3.2 Component Responsibilities
+    User->>Host: Request user stories
+    Host->>MCP: List repositories
+    MCP->>GH: Fetch repositories
+    GH-->>MCP: Repository list
+    MCP-->>Host: Repository list
+
+    Host->>MCP: Read Wiki page
+    MCP->>GH: Fetch documentation
+    GH-->>MCP: Wiki content
+    MCP-->>Host: Documentation
+
+    Host->>AI: Analyze requirements
+    AI-->>Host: Generate user stories
+    Host-->>User: Display proposed stories
+
+    User->>Host: Approve story
+    Host->>MCP: Create approved issue
+    MCP->>MCP: Validate approval
+    MCP->>GH: Create GitHub Issue
+    GH-->>MCP: Issue URL
+    MCP-->>Host: Creation result
+    Host-->>User: Display issue URL
+
+## flowchart TB 3.3
+    S["Secure Secret Storage"]
+    J["Java Authentication Layer"]
+    M["Java MCP Server"]
+    G["GitHub REST API"]
+    L["Ollama LLM"]
+
+    S -->|"Credential"| J
+    J -->|"Authenticated request"| G
+    M --> J
+    M <-->|"Requirements and sanitized content only"| L
+    G -->|"API response"| M
+
+    X["Credentials NEVER reach LLM"]
+    X -.-> L
+
+## 3.4 Component Responsibilities
 Component | Responsibility
 -- | --
 MCP Host | Connects the user, LLM, and MCP server
