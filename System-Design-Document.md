@@ -31,9 +31,10 @@ flowchart TB
     GH --> P
     V --> G
 ```
-## sequenceDiagram 3.2
+## 3.2 Sequence Diagram
+
 ```mermaid
-sequenceDiagram TB
+sequenceDiagram
     actor User
     participant Host as MCP Host
     participant MCP as Java MCP Server
@@ -64,9 +65,10 @@ sequenceDiagram TB
     Host-->>User: Display issue URL
 ```
 
-## flowchart TB 3.3
+## 3.3 Security Flow Diagram
+
 ```mermaid
-flowchart TB 
+flowchart TB
     S["Secure Secret Storage"]
     J["Java Authentication Layer"]
     M["Java MCP Server"]
